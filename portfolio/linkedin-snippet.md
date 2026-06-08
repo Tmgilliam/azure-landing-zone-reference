@@ -17,7 +17,7 @@ Built as portfolio proof for VP Cloud Architect and Solutions Architect roles 鈥
 
 **Stack:** Azure Management Groups 路 Azure Policy 路 Hub-Spoke VNet 路 Azure Firewall 路 Microsoft Entra ID 路 Bicep 路 CAF 路 WAF
 
-**Repo:** `github.com/<your-username>/azure-landing-zone-reference`
+**Repo:** [github.com/Tmgilliam/azure-landing-zone-reference](https://github.com/Tmgilliam/azure-landing-zone-reference)
 
 ---
 

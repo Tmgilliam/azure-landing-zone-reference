@@ -132,6 +132,17 @@ az deployment sub create \
 
 ---
 
+## Publish to GitHub
+
+After installing GitHub CLI and authenticating:
+
+```powershell
+gh auth login
+.\scripts\publish-to-github.ps1
+```
+
+This creates `github.com/Tmgilliam/azure-landing-zone-reference` and pushes `main`. Update the repo URL in `portfolio/linkedin-snippet.md` if your GitHub username differs.
+
 ## CI Validation
 
 A GitHub Actions workflow (`.github/workflows/bicep-validate.yml`) builds and lints all Bicep templates on push and pull request. No Azure credentials are required — validation is compile-time only.
