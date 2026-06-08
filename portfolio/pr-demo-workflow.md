@@ -86,10 +86,40 @@ gh pr merge --squash --delete-branch
 
 ---
 
-## Automation Script
+## Sample PR 2: Corp Policy Guardrails
 
-Run the full demo flow after `gh auth login`:
+**Branch:** `feature/policy-corp-guardrails`  
+**Title:** Add Corp landing zone policy guardrails  
+**Business justification:** Corp landing zones host ERP and manufacturing systems — policy must deny public IP exposure and enforce storage/SQL security at the management group scope, not per subscription.
+
+### What the PR Adds
+
+| File | Purpose |
+|------|---------|
+| `bicep/policy-assignments-corp.bicep` | Corp MG policies: deny public IP, storage network restriction, SQL VA |
+| `bicep/policy-assignments-corp.parameters.example.json` | Example Corp MG deployment parameters |
+| `architecture/identity-governance-design.md` | Policy template reference table |
+
+### Migration Narrative (Two-PR Sequence)
+
+1. **PR 1** — Network foundation: spoke module enables application teams to connect to hub
+2. **PR 2** — Governance layer: Corp policies enforce security posture on those spokes
+
+This mirrors real platform team sequencing: connectivity first, then policy hardening.
+
+---
+
+## Automation Scripts
+
+Run both demo PRs after `gh auth login`:
 
 ```powershell
-.\scripts\create-demo-pr.ps1
+.\scripts\create-all-prs.ps1
+```
+
+Or the full publish + PR flow from monorepo root:
+
+```powershell
+cd ..\..
+.\scripts\publish-all.ps1
 ```
