@@ -59,6 +59,26 @@ BGP is not required for initial migration; static routes via UDRs. BGP adoption 
 
 ---
 
+## Spoke VNet Module
+
+Each landing zone subscription deploys a spoke from the reusable module:
+
+| Module | Scope | Purpose |
+|--------|-------|---------|
+| [bicep/spoke-vnet.bicep](../bicep/spoke-vnet.bicep) | Landing zone resource group | Spoke VNet, hub peering, UDR to firewall |
+
+```bash
+az deployment group create \
+  --resource-group rg-lz-corp-erp \
+  --template-file bicep/spoke-vnet.bicep \
+  --parameters bicep/spoke-vnet.parameters.json
+```
+
+Corp spokes receive a single workload subnet. Online spokes add an Application Gateway subnet. All default routes point to the hub Azure Firewall private IP.
+
 ## Deployment
 
-Hub VNet template: [bicep/hub-vnet.bicep](../bicep/hub-vnet.bicep)
+| Template | Scope |
+|----------|-------|
+| [bicep/hub-vnet.bicep](../bicep/hub-vnet.bicep) | Platform Connectivity RG |
+| [bicep/spoke-vnet.bicep](../bicep/spoke-vnet.bicep) | Landing Zone RG |

@@ -32,7 +32,9 @@ jobs:
         run: |
           az bicep build --file bicep/management-groups.bicep
           az bicep build --file bicep/hub-vnet.bicep
+          az bicep build --file bicep/spoke-vnet.bicep
           az bicep build --file bicep/policy-assignments.bicep
           az bicep build --file bicep/main.bicep
           az bicep lint --file bicep/management-groups.bicep
+          az bicep lint --file bicep/spoke-vnet.bicep
           az bicep lint --file bicep/main.bicep

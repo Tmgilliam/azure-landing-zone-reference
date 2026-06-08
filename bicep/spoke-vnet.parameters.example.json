@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "eastus2"
+    },
+    "spokeAddressPrefix": {
+      "value": "10.1.0.0/16"
+    },
+    "hubVnetId": {
+      "value": "/subscriptions/<subscription-id>/resourceGroups/rg-platform-connectivity/providers/Microsoft.Network/virtualNetworks/vnet-hub-prod"
+    },
+    "hubVnetName": {
+      "value": "vnet-hub-prod"
+    },
+    "firewallPrivateIp": {
+      "value": "10.0.0.4"
+    },
+    "landingZoneType": {
+      "value": "corp"
+    },
+    "workloadName": {
+      "value": "erp"
+    }
+  }
+}
