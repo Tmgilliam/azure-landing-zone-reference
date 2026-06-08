@@ -46,7 +46,12 @@ Baseline policies applied at Entra ID tenant level:
 
 ## Azure Policy Governance
 
-Policy assignments are layered by management group scope. See [management-group-hierarchy.md](management-group-hierarchy.md) for inheritance logic and [bicep/policy-assignments.bicep](../bicep/policy-assignments.bicep) for deployment templates.
+Policy assignments are layered by management group scope. See [management-group-hierarchy.md](management-group-hierarchy.md) for inheritance logic.
+
+| Template | Scope |
+|----------|-------|
+| [bicep/policy-assignments.bicep](../bicep/policy-assignments.bicep) | MG-Root — org-wide guardrails |
+| [bicep/policy-assignments-corp.bicep](../bicep/policy-assignments-corp.bicep) | MG-LandingZones-Corp — internal workload posture |
 
 ### Initiative Assignments by Scope
 
