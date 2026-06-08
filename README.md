@@ -167,4 +167,4 @@ This is a reference architecture for portfolio and educational purposes. Adapt n
 
 ---
 
-*Part of the [Master Tech Portfolio (MTP)](https://github.com) — Enterprise cloud architecture proof of capability.*
+*Part of the [Master Tech Portfolio (MTP)](https://github.com/Tmgilliam/bblos) monorepo — also published as a standalone repository for portfolio visibility.*
