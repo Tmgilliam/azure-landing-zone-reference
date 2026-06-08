@@ -132,6 +132,14 @@ az deployment sub create \
 
 ---
 
+## Portfolio PR Demo
+
+A sample feature branch (`feature/spoke-vnet-module`) demonstrates enterprise PR workflow with CI validation. See [portfolio/pr-demo-workflow.md](portfolio/pr-demo-workflow.md).
+
+```powershell
+.\scripts\create-demo-pr.ps1
+```
+
 ## Publish to GitHub
 
 After installing GitHub CLI and authenticating:
