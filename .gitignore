@@ -1,0 +1,38 @@
+# Azure / Bicep
+*.parameters.json
+!*.parameters.example.json
+.azure/
+*.bicep.generated.json
+bicep/*.json
+
+# Secrets and credentials
+*.pem
+*.pfx
+*.key
+.env
+.env.*
+secrets/
+credentials.json
+service-principal.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs and temp
+*.log
+tmp/
+temp/
+
+# Node (if docs tooling added later)
+node_modules/

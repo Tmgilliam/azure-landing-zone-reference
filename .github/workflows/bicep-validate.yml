@@ -1,0 +1,38 @@
+name: Bicep Validate
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'bicep/**'
+      - 'bicepconfig.json'
+      - '.github/workflows/bicep-validate.yml'
+  pull_request:
+    branches: [main, master]
+    paths:
+      - 'bicep/**'
+      - 'bicepconfig.json'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Azure CLI login (optional — lint only)
+        uses: azure/login@v2
+        if: false
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Install Bicep CLI
+        run: az bicep install
+
+      - name: Build and lint Bicep templates
+        run: |
+          az bicep build --file bicep/management-groups.bicep
+          az bicep build --file bicep/hub-vnet.bicep
+          az bicep build --file bicep/policy-assignments.bicep
+          az bicep build --file bicep/main.bicep
+          az bicep lint --file bicep/management-groups.bicep
+          az bicep lint --file bicep/main.bicep
